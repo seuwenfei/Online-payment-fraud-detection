@@ -1,29 +1,93 @@
-# Online Payment Fraud Detection
+# 🛡️ Online Payment Fraud Detection using Machine Learning
 
-## Introduction
-Online payment is the most popular transaction method in the world today. However, with an increase in online payments also comes a rise in payment fraud. The objective of this notebook is **to train machine learning models for identifying fraudulent and non-fraudulent payments**. The dataset is collected from Kaggle, which contains historical information about fraudulent transactions which can be used to detect fraud in online payments. 
+An intelligent fraud detection system for online financial transactions. This project uses traditional machine learning models to detect fraudulent payments based on real-world inspired datasets. Built and tested in **Python**, **Google Colab**, and integrated with **GitHub**.
 
-The dataset consists of 10 variables:
-* step: represents a unit of time where 1 step equals 1 hour
-* type: type of online transaction
-* amount: the amount of the transaction
-* nameOrig: customer starting the transaction
-* oldbalanceOrg: balance before the transaction
-* newbalanceOrig: balance after the transaction
-* nameDest: recipient of the transaction
-* oldbalanceDest: initial balance of recipient before the transaction
-* newbalanceDest: the new balance of recipient after the transaction
-* isFraud: fraud transaction
+---
 
+## 📌 Project Overview
 
-### Python Libraries
-pandas, numpy, seaborn, matplotlib, tabulate, sklearn
+Online payments are growing rapidly in the modern digital landscape. However, with this growth comes increased risk of fraud. This project demonstrates a practical machine learning pipeline to detect such fraudulent transactions.
 
-Random Forest and Naive Bayes were used to identify online payment fraud due to the large dataset.
+The model is trained on a simulated transactional dataset with over **6 million rows**. The goal is to distinguish between **legitimate** and **fraudulent** payments using various features like transaction type, amount, and account balances.
 
-![image](https://user-images.githubusercontent.com/118715799/210950017-e4d317e0-6bf4-4ecd-8313-9b8121e04e9f.png)
+---
 
-Read the complete Online Payment Fraud Detection project [here](https://github.com/seuwenfei/Online-payment-fraud-detection/blob/main/online-payment-fraud-detection.ipynb).
+## 📊 Dataset
 
-## Conclusion
-The best performing model is **Random Forest** for identifying fraudulent and non-fraudulent payments.
+- Source: [Online Payment Fraud Detection Dataset](https://www.kaggle.com/datasets)
+- Size: ~6.3 million rows, 10+ attributes
+- Target Variable: `isFraud`  
+  - `0` — Legitimate transaction  
+  - `1` — Fraudulent transaction
+
+> Note: The column `isFlaggedFraud` was dropped as it offers little predictive value.
+
+---
+
+## 🧠 Machine Learning Models Used
+
+| Model              | Key Feature                            |
+|--------------------|----------------------------------------|
+| RandomForest       | Handles imbalance using class weights  |
+| Naïve Bayes        | Fast baseline model                    |
+| XGBoost / LightGBM | (Optional) High-performance ensemble   |
+
+Performance is evaluated using:
+- Precision, Recall
+- F1-Score
+- AUC-ROC
+- Confusion Matrix
+
+> Special emphasis on **Recall** to avoid false negatives (i.e., undetected frauds).
+
+---
+
+## ⚙️ Features
+
+- Data loading from Google Drive or Kaggle
+- Exploratory Data Analysis (EDA) with visualizations
+- Preprocessing: Cleaning, label encoding, feature engineering
+- Model training and evaluation
+- Class imbalance handling (SMOTE, weights, etc.)
+- Ready to extend with explainability (e.g. SHAP)
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone this repository
+```bash
+git clone https://github.com/yourusername/online-payment-fraud-detection-ml.git
+2. Install dependencies
+bash
+Copy code
+pip install -r requirements.txt
+3. Run the notebook on Google Colab or Jupyter
+Upload or open fraud_detection_notebook.ipynb
+
+Ensure dataset path is correctly set in code
+
+🧩 Folder Structure
+cpp
+Copy code
+📁 online-payment-fraud-detection-ml
+│
+├── 📝 README.md
+├── 📘 fraud_detection_notebook.ipynb
+├── 📊 onlinefraud.csv (optional dataset)
+├── 📄 requirements.txt
+└── 📁 models/ (optional model weights)
+🔮 Future Enhancements
+✅ Add real-time stream processing (Kafka)
+
+✅ Use XAI tools like SHAP/Grad-CAM
+
+🔲 Deploy as REST API using FastAPI / Flask
+
+🔲 Build web dashboard using Streamlit
+
+👨‍💻 Author
+[Your Name]
+Student | AI/ML Enthusiast
+Contact: [youremail@example.com]
+GitHub: https://github.com/yourusername
